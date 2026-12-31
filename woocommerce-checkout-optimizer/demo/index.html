@@ -78,8 +78,29 @@ textarea{min-height:96px;resize:vertical}
 .phone .notch{width:96px;height:6px;border-radius:99px;background:var(--line);margin:0 auto 16px}
 input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--brand)}
 .check{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14.5px;font-weight:600}
-</style></head>
-<body>
+
+/* ===== Animated layer (all demos, mobile-safe: transforms only) ===== */
+.hero{background-size:220% 220%;animation:gradShift 9s ease infinite}
+@keyframes gradShift{0%{background-position:0% 40%}50%{background-position:100% 60%}100%{background-position:0% 40%}}
+.hero .tag{animation:floaty 3.6s ease-in-out infinite}
+.feature .big{animation:floaty 4.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.card,.btn,.pill,.bottomnav a,.swatch,input,select,textarea{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,background .3s ease,border-color .3s ease,opacity .6s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(11,18,32,.14)}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn:active{transform:scale(.97)}
+.bottomnav a:hover{transform:translateY(-3px)}
+table tr{transition:background .25s ease}
+table tr:hover td{background:color-mix(in srgb,var(--brand) 7%,transparent)}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--brand) 65%,transparent);outline-offset:1px;border-color:var(--brand)}
+.reveal{opacity:0;transform:translateY(26px)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.kpi{animation:floaty 6s ease-in-out infinite}
+.kpi:nth-child(2){animation-delay:.7s}.kpi:nth-child(3){animation-delay:1.4s}.kpi:nth-child(4){animation-delay:2.1s}
+.kpi:hover{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.bottomnav{left:0;right:0;bottom:0;max-width:100%;border-radius:22px 22px 0 0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}input:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}.card{border-radius:18px}.hero{border-radius:22px}.reveal{transform:translateX(-26px)}.reveal.in{transform:none}</style></head>
+<body data-variant="checkout-bar">
 <header><div class="wrap bar">
 <div class="logo"><img alt="WooCommerce Checkout Optimizer logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c3aed'/%3E%3Ctext x='50' y='68' font-size='46' text-anchor='middle'%3E🧾%3C/text%3E%3C/svg%3E"><div><b>WooCommerce Checkout Optimizer</b><span>by Rana Yasir · FastekDot</span></div></div>
 <button class="btn alt" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
@@ -108,6 +129,26 @@ input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--brand)}
 const $=id=>document.getElementById(id);
 $('themeBtn').onclick=()=>{document.body.classList.toggle('dark');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙';};
 document.querySelectorAll('.bottomnav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.bottomnav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}));
+
+/* Scroll-reveal + KPI counters */
+(function(){
+ const els=document.querySelectorAll('.hero,.kpi,.cols .card,.feature');
+ els.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=((i%4)*90)+'ms';});
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+ els.forEach(el=>io.observe(el));
+ function count(el){
+  const raw=el.textContent.trim(),m=raw.match(/^([^0-9]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
+  if(!m)return;const target=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,comma=m[2].includes(',');
+  const t0=performance.now(),dur=1000;
+  function tick(t){const p=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-p,3);let v=(target*ease).toFixed(dec);
+   if(comma)v=Number(v).toLocaleString(undefined,{minimumFractionDigits:dec,maximumFractionDigits:dec});
+   el.textContent=m[1]+v+m[3];if(p<1)requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);
+ }
+ const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){count(e.target);cio.unobserve(e.target);}});},{threshold:.4});
+ document.querySelectorAll('.kpi h2').forEach(el=>cio.observe(el));
+})();
+
 const money=n=>'$'+Number(n||0).toFixed(2);
 $('cBtn').onclick=()=>{const c=parseFloat($('cart').value)||0,s=c>=75?0:(parseFloat($('ship').value)||0),b=$('bump').checked?3.50:0;
 $('out').innerHTML='Subtotal <b>'+money(c)+'</b><br>Shipping <b>'+(s===0?'FREE (demo rule: $75+)':money(s))+'</b>'+(b?'<br>Gift wrap <b>'+money(b)+'</b>':'')+'<br>Total to pay: <b>'+money(c+s+b)+'</b><br><small>Demo preview — no order placed, no card charged.</small>';};
