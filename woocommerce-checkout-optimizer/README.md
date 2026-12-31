@@ -4,6 +4,11 @@
 ![Experience](https://img.shields.io/badge/Experience-22%2B_Years-orange?style=for-the-badge)
 ![Projects](https://img.shields.io/badge/Projects-250%2B-blue?style=for-the-badge)
 
+[![Live Demo](https://img.shields.io/badge/▶_Live_Demo-Open_Now-success?style=for-the-badge)](https://raw.githack.com/sameerjeez88-max/whatsapp-chat-button/main/woocommerce-checkout-optimizer/demo/index.html)
+
+**▶ [Open the live demo](https://raw.githack.com/sameerjeez88-max/whatsapp-chat-button/main/woocommerce-checkout-optimizer/demo/index.html)** — mobile-first interactive preview with demo data, no setup needed.
+
+
 > Checkout UX helpers for WooCommerce: field reduction rules, trust signals and order bump logic.
 
 Built by **Rana Yasir** — Senior Full-Stack Developer & UI/UX Lead, Founder of **FastekDot** (16-member team). Verified track record: FastekDot agency on Upwork since 2011, $30K+ earnings, 228 completed jobs, 250+ projects overall.
