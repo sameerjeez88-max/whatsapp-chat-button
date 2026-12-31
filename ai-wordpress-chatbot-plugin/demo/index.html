@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI WordPress Chatbot Plugin — Live Demo</title><meta name="description" content="Plugin settings, shortcode rendering and lead capture hooks — demo data, no setup needed.">
+<style>:root{--brand:#128c4a;--brand2:#25d366}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--brand:#0f766e;--brand2:#14b8a6;--bg:#f6f8fb;--card:#fff;--text:#0b1220;--muted:#5b6b82;--line:#e6ecf3;--shadow:0 10px 30px rgba(11,18,32,.07)}
+body.dark{--bg:#0a101d;--card:#111b2d;--text:#e8eff9;--muted:#9db0c7;--line:#20304a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+html{scroll-behavior:smooth}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;transition:background .25s,color .25s}
+img{max-width:100%}a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.logo img{width:44px;height:44px;border-radius:13px;object-fit:cover;flex:0 0 auto;box-shadow:var(--shadow)}
+.logo b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px color-mix(in srgb,var(--brand) 35%,transparent)}
+.btn.alt{background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.hero{position:relative;overflow:hidden;border-radius:28px;margin:18px 0;padding:34px 22px;color:#fff;background:radial-gradient(600px 300px at 110% -10%,rgba(255,255,255,.35),transparent 60%),linear-gradient(135deg,var(--brand),var(--brand2))}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,7.5vw,52px);line-height:1.08;letter-spacing:-.02em;margin:16px 0 12px;overflow-wrap:break-word}
+.hero p{font-size:clamp(15px,3.8vw,18px);opacity:.94;max-width:640px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero .btn{background:#fff;color:#0b1220;box-shadow:none}.hero .btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.kpi small{color:var(--muted);font-weight:600;font-size:13.5px}.kpi h2{font-size:34px;letter-spacing:-.02em;margin:6px 0 8px}
+.pill{display:inline-block;background:color-mix(in srgb,var(--brand) 13%,transparent);color:var(--brand);padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700}
+body.dark .pill{color:#fff}
+.cols{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+h3{font-size:19px;letter-spacing:-.01em}.sub{color:var(--muted);font-size:14.5px;margin-top:6px}
+.tbl{overflow-x:auto;margin:14px -20px -20px;padding:0 20px 8px}
+table{width:100%;min-width:430px;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:13px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+label{display:block;font-size:13.5px;color:var(--muted);font-weight:700;margin:14px 0 6px}
+input{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text);font-size:16px}
+input[type=color]{padding:6px;height:52px}
+.feature{display:grid;place-items:center;text-align:center;padding:28px 20px}
+.feature .big{width:118px;height:118px;border-radius:28px;display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 16%,transparent),color-mix(in srgb,var(--brand2) 16%,transparent));border:2px dashed var(--brand);margin-bottom:16px}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:26px 16px 110px}
+footer a{color:var(--brand);font-weight:700;text-decoration:none}
+.bottomnav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:0 16px 40px rgba(11,18,32,.18)}
+.bottomnav::-webkit-scrollbar{display:none}
+.bottomnav a{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:68px;min-height:52px;justify-content:center;padding:8px 10px;border-radius:16px;text-decoration:none;font-size:12px;font-weight:700;color:var(--muted)}
+.bottomnav a i{font-style:normal;font-size:20px;line-height:1}
+.bottomnav a.active{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:48px 40px}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:1.55fr 1fr}.bottomnav{left:50%;right:auto;transform:translateX(-50%);max-width:760px;width:calc(100% - 24px)}footer{padding-bottom:120px}}
+
+/* Mobile overflow hard fix */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{position:relative}
+.wrap{width:100%;max-width:1120px}
+.grid,.cols{grid-template-columns:minmax(0,1fr)}
+.grid>*,.cols>*,.card,.hero,section,header,footer{min-width:0;max-width:100%}
+.card{overflow:hidden}
+.tbl{margin:14px 0 0;padding:0 0 8px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{min-width:0}
+th,td{white-space:normal;overflow-wrap:anywhere}
+input,input[type=color],input[type=file]{width:100%;max-width:100%;min-width:0}
+p,h1,h2,h3,span,b,label,td,th{overflow-wrap:anywhere}
+.bottomnav{max-width:calc(100vw - 24px)}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}table{min-width:430px}th,td{white-space:nowrap}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+
+textarea,select{width:100%;max-width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text);font-size:16px;font-family:inherit}
+textarea{min-height:96px;resize:vertical}
+.out{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;min-height:72px}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:10px 0;font-size:14px}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden;grid-column:1/-1}.meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+.chat{display:grid;gap:10px;margin-top:14px}.msg{max-width:88%;padding:11px 14px;border-radius:18px;font-size:14.5px;overflow-wrap:anywhere}.msg.bot{background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px}.msg.me{justify-self:end;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-bottom-right-radius:6px}
+.compare{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:190px;background:repeating-conic-gradient(#d9e2ee 0 25%,#f4f7fb 0 50%) 0 0/22px 22px}
+.compare .scene{position:absolute;inset:0;display:grid;place-items:center;font-size:86px;background:linear-gradient(160deg,#7dd3fc,#fef3c7 55%,#86efac)}
+.compare .after{clip-path:inset(0 0 0 var(--split,50%))}
+input[type=range]{padding:0;min-height:44px;accent-color:var(--brand)}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<div class="logo"><img alt="AI WordPress Chatbot Plugin logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23128c4a'/%3E%3Ctext x='50' y='68' font-size='46' text-anchor='middle'%3E💬%3C/text%3E%3C/svg%3E"><div><b>AI WordPress Chatbot Plugin</b><span>by Rana Yasir · FastekDot</span></div></div>
+<button class="btn alt" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+</div></header>
+<main class="wrap">
+<section class="hero"><span class="tag">WordPress plugin · Live demo</span>
+<h1>💬 A 24/7 AI assistant on your WordPress site — leads included.</h1><p>Plugin settings, shortcode rendering and lead capture hooks — demo data, no setup needed.</p>
+<div class="cta"><a class="btn" href="#try">▶ Try it live</a><a class="btn ghost" href="https://www.upwork.com/freelancers/~01dec974b9b3b9f5b8">Hire on Upwork</a></div>
+</section>
+<section class="grid"><div class="card kpi"><small>Chats handled (demo)</small><h2>1,942</h2><span class="pill">This month</span></div><div class="card kpi"><small>Leads captured</small><h2>318</h2><span class="pill">Name + phone</span></div><div class="card kpi"><small>Avg. first reply</small><h2>2.1s</h2><span class="pill">Sample metric</span></div><div class="card kpi"><small>Resolved w/o human</small><h2>71%</h2><span class="pill">Demo rate</span></div></section>
+<section class="cols">
+<div class="card"><h3>Recent chats (demo data)</h3><p class="sub">Demo data only — swipe the table sideways on small screens.</p>
+<div class="tbl"><table><tr><th>Visitor question</th><th>Intent</th><th>Lead?</th><th>Status</th></tr><tr><td>Price of 60-capsule pack?</td><td>Pricing</td><td>Yes</td><td>Resolved</td></tr><tr><td>Delivery to Lahore?</td><td>Shipping</td><td>Yes</td><td>Resolved</td></tr><tr><td>Bulk / reseller rates</td><td>Sales</td><td>Yes</td><td>Human handoff</td></tr><tr><td>How to use daily?</td><td>Support</td><td>No</td><td>Resolved</td></tr></table></div></div>
+<div class="card" id="try"><h3>💬 Try the chatbot (demo)</h3><p class="sub">Ask about price, delivery or COD — sample answers run locally.</p>
+<div class="chat" id="chat"><div class="msg bot">Assalam-o-Alaikum! 👋 Main aapki kya madad kar sakta hoon? Price, delivery ya order — poochiye.</div></div>
+<label for="inp">Your message</label><input id="inp" value="Price kya hai aur delivery kitne din mein hogi?">
+<p style="margin-top:14px"><button class="btn" id="run" type="button">Send (demo)</button></p></div>
+</section>
+<section class="card feature"><div class="big">🧲</div><h3>Leads, not just chats</h3><p class="sub" style="max-width:520px">Name + phone captured inside the conversation and pushed to your CRM or WhatsApp.</p></section>
+</main>
+<footer>Demo data only — no real clients or results are claimed.<br>Built by Rana Yasir · FastekDot · <a href="https://ranayasir.unaux.com">Portfolio</a> · <a href="https://www.upwork.com/freelancers/~01dec974b9b3b9f5b8">Hire on Upwork</a></footer>
+<nav class="bottomnav" aria-label="Demo navigation"><a href="#" class="active"><i>💬</i>Chat</a><a href="#" class=""><i>🧲</i>Leads</a><a href="#" class=""><i>🧩</i>Shortcode</a><a href="#" class=""><i>📊</i>Reports</a><a href="#" class=""><i>⚙️</i>Settings</a></nav>
+<script>
+const $=id=>document.getElementById(id);
+$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙';};
+document.querySelectorAll('.bottomnav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.bottomnav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}));
+$('run').onclick=()=>{const v=$('inp').value.trim();if(!v)return;const c=$('chat');
+c.insertAdjacentHTML('beforeend','<div class="msg me"></div>');c.lastChild.textContent=v;
+const t=v.toLowerCase();let r='Shukriya! Demo bot hoon — production mein AI aapke store data se jawab deta hai. Price ya delivery pooch kar dekhein.';
+if(/price|qimat|rate|kitne ka/.test(t))r='Demo price: Rs 4,000, 2 packs Rs 7,000 — free delivery, Cash on Delivery. Order ke liye naam + address bhej dein. 🧲 (Lead capture demo)';
+else if(/deliver|din|shipping/.test(t))r='Delivery 2–3 working days mein, poore Pakistan mein — Cash on Delivery available hai. 🚚';
+else if(/cod|cash/.test(t))r='Ji haan, Cash on Delivery available hai — payment parcel milne par. ✅';
+setTimeout(()=>{c.insertAdjacentHTML('beforeend','<div class="msg bot"></div>');c.lastChild.textContent=r;},350);};
+</script></body></html>
