@@ -1,5 +1,10 @@
 # WordPress Security Hardening Kit
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_Now-brightgreen?style=for-the-badge)](https://raw.githack.com/sameerjeez88-max/whatsapp-chat-button/main/wordpress-security-hardening-kit/demo/index.html)
+
+> 🚀 **Live Demo:** https://raw.githack.com/sameerjeez88-max/whatsapp-chat-button/main/wordpress-security-hardening-kit/demo/index.html — mobile-first interactive demo (demo data, no setup needed).
+
+
 ![WordPress](https://img.shields.io/badge/WordPress-21759B?style=for-the-badge&logo=wordpress&logoColor=white) ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white) ![Security](https://img.shields.io/badge/Security-2E7D32?style=for-the-badge)
 ![Experience](https://img.shields.io/badge/Experience-22%2B_Years-orange?style=for-the-badge)
 ![Projects](https://img.shields.io/badge/Projects-250%2B-blue?style=for-the-badge)
